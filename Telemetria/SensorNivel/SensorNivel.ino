@@ -12,8 +12,9 @@
  *    5. Rádio em sleep, deep sleep por SLEEP_MINUTES
  *
  *  PAYLOAD:
- *    pct=<0-100>;dist=<cm até a água>;vbat=<V>;err=ok
- *    Leitura inválida: err=eco;vbat=<V>  (pct/dist ficam com o último
+ *    pct=<0-100>;dist=<cm até a água>;ok=<0-7>;vbat=<V>;err=ok
+ *    ok = leituras que concordam com a mediana (queda antecipa falha)
+ *    Leitura inválida: err=eco;ok=<0-7>;vbat=<V>  (pct/dist ficam com o último
  *    valor retido no broker)
  *    O gateway publica cada campo em lora/<MY_ADDRESS>/<chave>.
  *
@@ -45,10 +46,12 @@
 #define DIST_CHEIO_CM    30  // sensor -> água com a caixa cheia
 
 // ── Medição ───────────────────────────────────────────────
-#define N_LEITURAS          5
-#define SENSOR_WARMUP_MS  300  // JSN-SR04T após ligar o Vext
-#define ECHO_TIMEOUT_US 30000  // ~5 m
-#define DIST_MIN_CM        20
+#define N_LEITURAS          7
+#define N_CONCORDAM         4  // leituras a ±TOL_CM da mediana p/ aceitar
+#define TOL_CM              3
+#define SENSOR_WARMUP_MS  500  // JSN-SR04T só responde após ~370 ms
+#define ECHO_TIMEOUT_US 30000  // sem eco o módulo devolve pulso de ~35 ms -> 0
+#define DIST_MIN_CM        25  // zona cega: abaixo disso ele devolve 20,2 fixo
 #define DIST_MAX_CM       450
 
 // ── Temporização ──────────────────────────────────────────
@@ -100,10 +103,12 @@ int readDistanceCm() {
   return cm;
 }
 
-// Mediana das leituras válidas, ou -1 se nenhuma
-int measureDistanceCm() {
+// Mediana das leituras válidas, ou -1 se poucas concordam com ela.
+// Em *ok devolve quantas leituras concordaram com a mediana.
+int measureDistanceCm(int *ok) {
   int vals[N_LEITURAS];
   int n = 0;
+  *ok = 0;
   for (int i = 0; i < N_LEITURAS; i++) {
     int cm = readDistanceCm();
     Serial.printf("[SENSOR] leitura %d: %d cm\n", i + 1, cm);
@@ -115,7 +120,14 @@ int measureDistanceCm() {
     for (int j = i; j > 0 && vals[j - 1] > vals[j]; j--) {
       int t = vals[j]; vals[j] = vals[j - 1]; vals[j - 1] = t;
     }
-  return vals[n / 2];
+  int med = vals[n / 2];
+  for (int i = 0; i < n; i++)
+    if (abs(vals[i] - med) <= TOL_CM) (*ok)++;
+  if (*ok < N_CONCORDAM) {
+    Serial.printf("[SENSOR] só %d de %d leituras concordam\n", *ok, N_LEITURAS);
+    return -1;
+  }
+  return med;
 }
 
 float readBatteryV() {
@@ -224,18 +236,19 @@ void setup() {
   pinMode(ECHO_PIN, INPUT);
   setVext(true);
   delay(SENSOR_WARMUP_MS);
-  int dist = measureDistanceCm();
+  int ok;
+  int dist = measureDistanceCm(&ok);
   setVext(false);
   float vbat = readBatteryV();
 
   char payload[FIELD_SIZE];
   if (dist < 0) {
-    snprintf(payload, sizeof(payload), "err=eco;vbat=%.2f", vbat);
+    snprintf(payload, sizeof(payload), "err=eco;ok=%d;vbat=%.2f", ok, vbat);
   } else {
     int pct = (DIST_FUNDO_CM - dist) * 100 / (DIST_FUNDO_CM - DIST_CHEIO_CM);
     pct = constrain(pct, 0, 100);
-    snprintf(payload, sizeof(payload), "pct=%d;dist=%d;vbat=%.2f;err=ok",
-             pct, dist, vbat);
+    snprintf(payload, sizeof(payload), "pct=%d;dist=%d;ok=%d;vbat=%.2f;err=ok",
+             pct, dist, ok, vbat);
   }
   Serial.printf("[SENSOR] %s\n", payload);
 
