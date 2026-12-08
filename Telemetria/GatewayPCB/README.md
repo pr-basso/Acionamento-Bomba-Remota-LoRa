@@ -91,7 +91,7 @@ Exportação (kicad-cli): `pcb export gerbers` com as camadas Cu/Paste/Silk/Mask
 
 ### Conferir antes de pedir
 
-- **Rotação no CPL**: a JLCPCB às vezes usa outra orientação de referência que a do KiCad, sobretudo em SOT-23, SOT-23-6, diodos, LEDs, eletrolíticos e no USB-C. Confira cada peça na prévia de montagem do site e corrija a rotação lá.
+- **Rotação no CPL**: a JLCPCB às vezes usa outra orientação de referência que a do KiCad, sobretudo em SOT-23, SOT-23-6, diodos, LEDs, eletrolíticos e no USB-C. Confira cada peça na prévia de montagem do site e corrija a rotação lá. Correções já aplicadas no `fab/gateway_cpl_jlcpcb.csv` (reaplicar se o CPL for exportado de novo): J1 +180°; J4 e J5 +90°; U1 com Y no centro dos pads (16,37 mm, não o centro do corpo, 12,75 mm); J1, J3, J4, J5 e J6 (THT) com X/Y no centro dos pads, porque o KiCad exporta a origem do footprint (pino 1) e a JLCPCB a trata como centro da peça.
 - **Ethernet**: os pares TX/RX saem do W5500 e descem pelo B.Cu até o J6 (~30 mm). Para 10 Mbit/s (o firmware força 10M) isso basta; não houve casamento de comprimento.
 - **USB**: D+/D− correm juntos no B.Cu, sem controle de impedância. Para USB 1.1 (12 Mbit/s) não é crítico.
 - **E22**: o módulo fica no canto de cima à esquerda, longe do buck. O IPEX aponta para a borda de cima; deixe espaço na caixa para o pigtail.
