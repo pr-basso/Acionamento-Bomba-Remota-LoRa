@@ -9162,7 +9162,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C9006"
+		(property "LCSC" "C70582"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14897,7 +14897,7 @@
 				)
 			)
 		)
-		(property "Value" "16pF"
+		(property "Value" "12pF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "631161a9-dac5-45b5-a015-834f9dd3bfcc")
@@ -14942,7 +14942,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1646"
+		(property "LCSC" "C38523"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17130,7 +17130,7 @@
 				)
 			)
 		)
-		(property "Value" "16pF"
+		(property "Value" "12pF"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "42cdb2e7-c71d-4195-b2e6-4474b0d3e9cc")
@@ -17175,7 +17175,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1646"
+		(property "LCSC" "C38523"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

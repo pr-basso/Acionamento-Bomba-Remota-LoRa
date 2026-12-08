@@ -68,7 +68,7 @@ Os pinos do LoRa coincidem com os da Heltec V4. Mudam no firmware:
    - **U1 ESP32-S3-WROOM-1-N16R8 (C2913202): só 9 unidades**. Alternativas da LCSC: N8R2 (C2913204, 8 MB flash / 2 MB PSRAM quad, mesmo footprint) ou WROOM-1U-N16R8 (C3013946, antena externa U.FL, footprint menor).
    - **U3 E22-900M30S (C411294)**: estoque não confirmado pela consulta; verifique.
    - Substituídos por falta de estoque: 18 pF → 16 pF (C1646), 10 nF → C1589, 330 Ω → C105881, 47 kΩ 1 % → C2907042, LEDs Everlight → KENTO/Guiguang. Em 2026-12-08 a JLCPCB acusou estoque zero do 10 µF 0805 Samsung C15850 (a LCSC ainda tinha); C3, C8, C12, C18 e C28 passaram para o Murata GRM21BR61H106KE43L 50 V (C440198), que perde menos capacitância com a tensão aplicada. No mesmo dia o LED amarelo KENTO KT-0603Y (C2287, D5) zerou; trocado pelo XINGLIGHT XL-1608UYC-06 (C965802), 590 nm, 2,4 V.
-2. **Cristal do W5500**: Y1 é o YXC X322525MOB4SI (C9006), CL = 12 pF. Com ~4 pF de capacitância parasita, cada capacitor fica em 2 × (12 − 4) = 16 pF (C20/C21). A referência WIZnet usa 18 pF para outro cristal.
+2. **Cristal do W5500**: Y1 é o YXC X322525MMB4SI (C70582), CL = 10 pF. Com ~4 pF de capacitância parasita, cada capacitor fica em 2 × (10 − 4) = 12 pF (C20/C21, Samsung C38523 C0G). Em 2026-12-08 substituiu o X322525MOB4SI (C9006, CL 12 pF, 16 pF nos capacitores), que a JLCPCB marcou como de processamento difícil. A referência WIZnet usa 18 pF para outro cristal.
 3. **Borne J1 e RJ45** são PTH: a JLCPCB monta, mas cobra o serviço de PTH à parte. Também dá para soldar à mão.
 4. **E22-900M30S** em PCBA: o módulo é caro e sensível; avalie soldar à mão.
 

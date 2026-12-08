@@ -21741,7 +21741,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C9006"
+		(property "LCSC" "C70582"
 			(at 99.06 274.32 0)
 			(hide yes)
 			(show_name no)
@@ -22844,7 +22844,7 @@
 				)
 			)
 		)
-		(property "Value" "16pF"
+		(property "Value" "12pF"
 			(at 504.19 265.43 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22887,7 +22887,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1646"
+		(property "LCSC" "C38523"
 			(at 505.46 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -26190,7 +26190,7 @@
 				)
 			)
 		)
-		(property "Value" "16pF"
+		(property "Value" "12pF"
 			(at 539.75 265.43 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26233,7 +26233,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1646"
+		(property "LCSC" "C38523"
 			(at 541.02 261.62 0)
 			(hide yes)
 			(show_name no)
