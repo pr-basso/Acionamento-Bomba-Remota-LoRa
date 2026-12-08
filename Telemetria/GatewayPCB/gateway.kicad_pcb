@@ -15664,7 +15664,7 @@
 				)
 			)
 		)
-		(property "Value" "470uF 10V"
+		(property "Value" "470uF 16V"
 			(at 0 5.3 0)
 			(layer "F.Fab")
 			(uuid "9023ba73-a241-4edc-8e9c-9cf0649f67fb")
@@ -15709,7 +15709,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C310836"
+		(property "LCSC" "C48615109"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

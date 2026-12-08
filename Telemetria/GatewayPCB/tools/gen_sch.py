@@ -79,8 +79,8 @@ part("D7", "Device:D_Zener", "BZT52C5V6", "Diode_SMD:D_SOD-123", "C328616",
      {"1": "EFUSE_EN", "2": "GND"}, G, 0, "EN abaixo dos 7 V máx. com até 20 V na entrada")
 R("R29", "47k 1%", "EFUSE_ILIM", "GND", G, "C2907042")
 R("R30", "10k", "+3V3", "PWR_FLT", G, "C25804")
-part("C1", "Device:C_Polarized", "470uF 10V", "Capacitor_SMD:CP_Elec_8x10.5",
-     "C310836", {"1": "+5V", "2": "GND"}, G, 0)
+part("C1", "Device:C_Polarized", "470uF 16V", "Capacitor_SMD:CP_Elec_8x10.5",
+     "C48615109", {"1": "+5V", "2": "GND"}, G, 0)
 C("C2", "100nF", "+5V", "GND", G, "C14663")
 
 # ---- USB-C (programação / alimentação de bancada) -------------------------

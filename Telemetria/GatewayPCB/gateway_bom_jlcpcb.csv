@@ -1,5 +1,5 @@
 "Comment","Designator","Footprint","JLCPCB Part #","Qty"
-"470uF 10V","C1","Capacitor_SMD:CP_Elec_8x10.5","C310836","1"
+"470uF 16V","C1","Capacitor_SMD:CP_Elec_8x10.5","C48615109","1"
 "100nF","C2,C4,C5,C9,C13,C14,C15,C16,C17,C19,C29","Capacitor_SMD:C_0603_1608Metric","C14663","11"
 "10uF 50V","C3,C8,C12,C18,C28","Capacitor_SMD:C_0805_2012Metric","C440198","5"
 "22uF","C6,C7","Capacitor_SMD:C_0805_2012Metric","C45783","2"
