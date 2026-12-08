@@ -74,12 +74,12 @@ Os pinos do LoRa coincidem com os da Heltec V4. Mudam no firmware:
 
 ## PCB
 
-- **90 × 76 mm, 4 camadas, 1,6 mm**, cantos r = 2 mm, 4 furos M3 (H1–H4), pensada para caixa de trilho DIN (ajuste a medida à caixa escolhida). Conectores externos (J1 5 V, J2 USB-C, J3 DS18B20, J6 RJ45) todos na borda de baixo; J4 (OLED) e J5 (UART) são headers internos.
+- **87 × 73 mm, 4 camadas, 1,6 mm**, cantos r = 2 mm, 4 furos M3 (H1–H3 nos cantos/borda de cima, H4 no centro), pensada para caixa de trilho DIN. Conectores externos (J1 5 V, J2 USB-C, J3 DS18B20, J6 RJ45) todos na borda de baixo; J4 (OLED) e J5 (UART) são headers internos.
 - **Camadas**: F.Cu sinais + GND preenchido · In1 plano GND inteiro (só vias) · In2 sinais e +5V/+3V3 em trilha, sobra preenchida com +3V3 · B.Cu sinais + GND preenchido.
 - **Classes de rede** (no `.kicad_pro`): Default 0,2 mm; PWR 0,5 mm (VIN, VIN_F, VIN_P, +5V, VBUS, SW); PLANO 0,3 mm (GND, +3V3); ANALOG 0,25 mm (+3V3A); USB 0,25 mm; ETH 0,25 mm. Via padrão 0,6/0,3 mm (PWR 0,8/0,4). Tudo dentro da capacidade padrão da JLCPCB para 4 camadas.
 - **Áreas proibidas**: sem trilhas nem vias no F.Cu sob o E22 (o F.Cu ali é GND, manual Ebyte); sem cobre em nenhuma camada na frente da antena do ESP32 (borda de cima).
-- **DRC** (2026-12-08): 0 erros, 0 desconexões, 0 problemas de paridade com o esquema. Restam 3 avisos aceitos: a serigrafia do U1 toca a borda (a antena fica rente à borda; a fábrica corta) e o J2 difere da biblioteca porque os pads de blindagem foram renomeados de SH para S1, o número do pino no símbolo.
-- **Serigrafia**: legendas dos pinos em J1, J3, J4 e J5. 12 referências de passivos sem espaço ficam só na camada Fab: C9, C10, C16, C23, C25, C27, Q1, R16, R20, R23, R24, U2.
+- **DRC** (2026-12-08, 87 × 73 mm): 0 erros, 0 desconexões, 0 problemas de paridade com o esquema. Restam 3 avisos aceitos: a serigrafia do U1 toca a borda (a antena fica rente à borda; a fábrica corta) e o J2 difere da biblioteca porque os pads de blindagem foram renomeados de SH para S1, o número do pino no símbolo.
+- **Serigrafia**: legendas dos pinos em J1, J3, J4 e J5. 6 referências sem espaço ficam só na camada Fab: J5, Q1, R10, R16, R21, U2.
 
 Como a placa foi gerada (KiCad Python: `/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`, na pasta `GatewayPCB`):
 
