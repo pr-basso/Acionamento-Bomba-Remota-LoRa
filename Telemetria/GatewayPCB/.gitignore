@@ -1,0 +1,9 @@
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+_autosave-*
+tools/.route/
+tools/.netlist.net
+tools/__pycache__/
+.history/
