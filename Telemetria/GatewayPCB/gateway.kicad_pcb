@@ -11525,7 +11525,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 50V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "95ab148a-afd3-4986-b0f2-d184eabf9883")
@@ -11570,7 +11570,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14414,7 +14414,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "613f353e-8677-4dbb-b2dc-f24ceaaa2382")
@@ -14459,7 +14459,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -16481,7 +16481,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2287"
+		(property "LCSC" "C965802"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18818,7 +18818,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 50V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "2f73be8b-ec61-4616-90e8-b75f34073715")
@@ -18863,7 +18863,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19623,7 +19623,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 50V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "c011c6ee-aad7-4f24-9bbf-2c99bdeae014")
@@ -19668,7 +19668,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19946,7 +19946,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 50V"
 			(at 0 1.68 90)
 			(layer "F.Fab")
 			(uuid "de7e0955-4bc6-455a-b79d-11537df3d545")
@@ -19991,7 +19991,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C440198"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)

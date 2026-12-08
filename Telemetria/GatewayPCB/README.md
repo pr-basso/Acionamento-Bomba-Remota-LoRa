@@ -17,7 +17,7 @@ Arquivos:
 - `gateway_3d.png`: vista 3D da placa (J2 e J6 aparecem sem modelo 3D)
 - `fab/`: arquivos para a JLCPCB: `gateway_gerbers.zip` (Gerber + furação), `gateway_bom_jlcpcb.csv` e `gateway_cpl_jlcpcb.csv` (posição para montagem)
 - `gateway.pdf`: esquema em PDF
-- `gateway_bom_jlcpcb.csv`: BOM no formato da JLCPCB (Comment, Designator, Footprint, JLCPCB Part #)
+- `gateway_bom_jlcpcb.csv`: BOM no formato da JLCPCB (Comment, Designator, Footprint, JLCPCB Part #), agrupada pelo código LCSC (a JLCPCB recusa duas linhas com o mesmo código): `kicad-cli sch export bom --fields 'Value,Reference,Footprint,LCSC,${QUANTITY}' --labels 'Comment,Designator,Footprint,JLCPCB Part #,Qty' --group-by LCSC --ref-range-delimiter '' gateway.kicad_sch`
 - `lib/`: símbolo, footprint e modelo 3D do E22-900M30S (footprint/3D do LCSC C411294 via easyeda2kicad, conferidos com o manual Ebyte v1.2)
 - `tools/gen_sch.py`: gerador do esquema (netlist em Python). **Depois de editar o esquema à mão no KiCad, não rode mais o gerador**, porque ele sobrescreve o arquivo.
 - `tools/gen_pcb.py`, `tools/route.py`, `tools/silk.py`: geração da placa (ver "PCB" abaixo). Mesma regra: depois de editar a placa à mão, não rode mais `gen_pcb.py` nem `route.py`.
@@ -67,7 +67,7 @@ Os pinos do LoRa coincidem com os da Heltec V4. Mudam no firmware:
    - **U2**: o AP63203WU-7 (saída fixa 3,3 V) estava sem estoque na LCSC e foi trocado pelo **AP63301WU-7 (C2158003)**: mesma pinagem e encapsulamento, 3 A, 500 kHz, saída ajustável. Pelo datasheet (DS42002), Vout = 0,8 V × (1 + R31/R32) = 0,8 × (1 + 75/24) = 3,30 V. A tabela de referência do fabricante para 3,3 V pede 4,7 µH (o L1 que já estava) e 2 × 22 µF na saída (C6/C7). C30 (56 pF) é o capacitor de feedforward da mesma tabela. O AP63301 não entra em PFM: consome ~0,3 mA a mais em carga leve, irrelevante numa placa ligada à rede.
    - **U1 ESP32-S3-WROOM-1-N16R8 (C2913202): só 9 unidades**. Alternativas da LCSC: N8R2 (C2913204, 8 MB flash / 2 MB PSRAM quad, mesmo footprint) ou WROOM-1U-N16R8 (C3013946, antena externa U.FL, footprint menor).
    - **U3 E22-900M30S (C411294)**: estoque não confirmado pela consulta; verifique.
-   - Substituídos por falta de estoque: 18 pF → 16 pF (C1646), 10 nF → C1589, 330 Ω → C105881, 47 kΩ 1 % → C2907042, LEDs Everlight → KENTO/Guiguang.
+   - Substituídos por falta de estoque: 18 pF → 16 pF (C1646), 10 nF → C1589, 330 Ω → C105881, 47 kΩ 1 % → C2907042, LEDs Everlight → KENTO/Guiguang. Em 2026-12-08 a JLCPCB acusou estoque zero do 10 µF 0805 Samsung C15850 (a LCSC ainda tinha); C3, C8, C12, C18 e C28 passaram para o Murata GRM21BR61H106KE43L 50 V (C440198), que perde menos capacitância com a tensão aplicada. No mesmo dia o LED amarelo KENTO KT-0603Y (C2287, D5) zerou; trocado pelo XINGLIGHT XL-1608UYC-06 (C965802), 590 nm, 2,4 V.
 2. **Cristal do W5500**: Y1 é o YXC X322525MOB4SI (C9006), CL = 12 pF. Com ~4 pF de capacitância parasita, cada capacitor fica em 2 × (12 − 4) = 16 pF (C20/C21). A referência WIZnet usa 18 pF para outro cristal.
 3. **Borne J1 e RJ45** são PTH: a JLCPCB monta, mas cobra o serviço de PTH à parte. Também dá para soldar à mão.
 4. **E22-900M30S** em PCBA: o módulo é caro e sensível; avalie soldar à mão.

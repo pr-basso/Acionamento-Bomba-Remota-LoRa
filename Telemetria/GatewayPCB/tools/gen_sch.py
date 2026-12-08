@@ -68,7 +68,7 @@ part("D6", "Device:D_Zener", "BZT52C10", "Diode_SMD:D_SOD-123", "C2103",
      {"1": "VIN_P", "2": "Q1_G"}, G, 0, "Limita Vgs do Q1 a 10 V")
 part("D1", "Device:D_Zener", "SMBJ12A", "Diode_SMD:D_SMB", "C383703",
      {"1": "VIN_P", "2": "GND"}, G, 0, "TVS 12 V: segura surtos abaixo dos 20 V máx. do U6")
-C("C28", "10uF 25V", "VIN_P", "GND", G, "C15850", C0805)
+C("C28", "10uF 50V", "VIN_P", "GND", G, "C440198", C0805)
 C("C29", "100nF", "VIN_P", "GND", G, "C14663")
 part("U6", "gateway:TPS25200", "TPS25200DRVR",
      "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm_ThermalVias", "C128401",
@@ -108,7 +108,7 @@ part("U2", "Regulator_Switching:AP63200WU", "AP63301WU-7", "Package_TO_SOT_SMD:T
 R("R31", "75k 1%", "+3V3", "BUCK_FB", G, "C23242")
 R("R32", "24k 1%", "BUCK_FB", "GND", G, "C23352")
 C("C30", "56pF", "+3V3", "BUCK_FB", G, "C39148")
-C("C3", "10uF", "+5V", "GND", G, "C15850", C0805)
+C("C3", "10uF 50V", "+5V", "GND", G, "C440198", C0805)
 C("C4", "100nF", "+5V", "GND", G, "C14663")
 C("C5", "100nF", "BST", "SW", G, "C14663")
 part("L1", "Device:L", "4.7uH 2.3A", "Inductor_SMD:L_Changjiang_FNR4030S", "C167874",
@@ -135,7 +135,7 @@ part("U1", "RF_Module:ESP32-S3-WROOM-1", "ESP32-S3-WROOM-1-N16R8",
          "37": "UART_TX", "36": "UART_RX",
          "15": NC, "5": "PWR_FLT", "6": NC, "7": NC, "23": NC, "28": NC, "29": NC,
          "30": NC, "31": NC, "26": NC, "16": NC}, G, 0)
-C("C8", "10uF", "+3V3", "GND", G, "C15850", C0805)
+C("C8", "10uF 50V", "+3V3", "GND", G, "C440198", C0805)
 C("C9", "100nF", "+3V3", "GND", G, "C14663")
 R("R4", "10k", "+3V3", "EN", G, "C25804")
 C("C10", "1uF", "EN", "GND", G, "C15849")
@@ -150,7 +150,7 @@ G = "io"
 R("R6", "1k", "LED_LORA", "LED_LORA_A", G, "C21190")
 part("D4", "Device:LED", "LoRa azul", LED0603, "C2288", {"2": "LED_LORA_A", "1": "GND"}, G, 0)
 R("R7", "1k", "LED_STAT", "LED_STAT_A", G, "C21190")
-part("D5", "Device:LED", "STATUS amarelo", LED0603, "C2287", {"2": "LED_STAT_A", "1": "GND"}, G, 0)
+part("D5", "Device:LED", "STATUS amarelo", LED0603, "C965802", {"2": "LED_STAT_A", "1": "GND"}, G, 0)
 part("J3", "Connector:Screw_Terminal_01x03", "DS18B20",
      "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal",
      "C72334", {"1": "GND", "2": "ONEWIRE", "3": "+3V3"}, G, 0, "1 = GND, 2 = DQ, 3 = VDD")
@@ -176,7 +176,7 @@ part("U3", "gateway:E22-900M30S", "E22-900M30S", "gateway:E22-900M30S", "C411294
     "Antena pelo conector IPEX do módulo; pino ANT livre")
 part("C11", "Device:C_Polarized", "220uF 10V", "Capacitor_SMD:CP_Elec_6.3x7.7", "C401650",
      {"1": "+5V", "2": "GND"}, G, 0)
-C("C12", "10uF", "+5V", "GND", G, "C15850", C0805)
+C("C12", "10uF 50V", "+5V", "GND", G, "C440198", C0805)
 C("C13", "100nF", "+5V", "GND", G, "C14663")
 R("R11", "10k", "+3V3", "LORA_NSS", G, "C25804")
 R("R12", "10k", "LORA_RXEN", "GND", G, "C25804")
@@ -199,7 +199,7 @@ part("FB1", "Device:FerriteBead", "120R@100MHz", "Inductor_SMD:L_0603_1608Metric
      {"1": "+3V3", "2": "+3V3A"}, G, 90, "Separa AVDD do VDD digital")
 for i, ref in enumerate(["C14", "C15", "C16", "C17"]):
     C(ref, "100nF", "+3V3A", "GND", G, "C14663")
-C("C18", "10uF", "+3V3A", "GND", G, "C15850", C0805)
+C("C18", "10uF 50V", "+3V3A", "GND", G, "C440198", C0805)
 C("C19", "100nF", "+3V3", "GND", G, "C14663")
 part("Y1", "Device:Crystal_GND24", "25MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
      "C9006", {"1": "ETH_XI", "3": "ETH_XO_X", "2": "GND", "4": "GND"}, G, 0)
